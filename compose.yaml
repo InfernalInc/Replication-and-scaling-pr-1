@@ -1,0 +1,31 @@
+services:
+
+    master:
+        image: mysql:9.4
+        restart: always
+        container_name: mysql-master
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpass
+        volumes:
+            - ./master.cnf:/etc/mysql/conf.d/my.cnf
+            - ./master.sql:/docker-entrypoint-initdb.d/start.sql
+        ports:
+            - "3306:3306"
+        networks:
+            - net1-1
+    slave:
+        image: mysql:9.4
+        restart: always
+        container_name: mysql-slave
+        environment:
+            MYSQL_ROOT_PASSWORD: rootpass
+        volumes:
+            - ./slave.cnf:/etc/mysql/conf.d/my.cnf
+            - ./slave.sql:/docker-entrypoint-initdb.d/start.sql
+        ports:
+         - "3307:3306"
+        networks:
+            - net1-1    
+networks:
+    net1-1:
+        driver: bridge
